@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8141
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rubbercoordisco8141.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8141")
+  (:iri-base "https://itonami.cloud/ns/rubber-coord-isco-8141#")
+
+  (class :rubber-coord-isco-8141/RubberCrewRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/crewName :rubber-coord-isco-8141/iscoCode :rubber-coord-isco-8141/shiftStart :rubber-coord-isco-8141/shiftEnd :rubber-coord-isco-8141/certificationLevel :rubber-coord-isco-8141/activeStatus])
+    (:invariant "A governor decision must be recorded before any schedule slot assignment is committed; escalation-required decisions must route to human-in-")
+    (:meaning "governor"))
+
+  (class :rubber-coord-isco-8141/PlantScheduleSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/slotLabel :rubber-coord-isco-8141/machineId :rubber-coord-isco-8141/scheduledStart :rubber-coord-isco-8141/scheduledEnd :rubber-coord-isco-8141/productionVolume :rubber-coord-isco-8141/slotStatus])
+    (:invariant "The langgraph state-graph must follow the sequence :intake -> :advise -> :govern -> :decide -> :commit, with :request-approval as a conditio")
+    (:meaning "actor"))
+
+  (class :rubber-coord-isco-8141/LogisticsCoordinationTask
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/taskDescription :rubber-coord-isco-8141/originFacility :rubber-coord-isco-8141/destinationFacility :rubber-coord-isco-8141/estimatedDuration :rubber-coord-isco-8141/priorityLevel :rubber-coord-isco-8141/taskCompleted])
+    (:invariant "Every audit ledger entry must contain a valid payloadHash; entries are append-only and cannot be modified after writing.")
+    (:meaning "audit-ledger"))
+
+  (class :rubber-coord-isco-8141/GovernorDecisionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/decisionTimestamp :rubber-coord-isco-8141/decisionOutcome :rubber-coord-isco-8141/governorPolicyVersion :rubber-coord-isco-8141/escalationRequired :rubber-coord-isco-8141/decisionRationale])
+    (:invariant "A crew cannot be assigned to a schedule slot unless every member holds a certification level meeting or exceeding the machine's required min")
+    (:meaning "identity"))
+
+  (class :rubber-coord-isco-8141/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/pipelineStage :rubber-coord-isco-8141/entryTimestamp :rubber-coord-isco-8141/actorNodeId :rubber-coord-isco-8141/okFlag :rubber-coord-isco-8141/payloadHash])
+    (:invariant "Logistics tasks with priorityLevel 1 must be fulfilled before any schedule slot whose scheduledStart falls within the task's estimatedDurati")
+    (:meaning "coordination"))
+
+  (class :rubber-coord-isco-8141/RubberProductsMachine
+    (:extends [:kotoba/Resource])
+    (:implements [:rubber-coord-isco-8141/DomainGovernedArtifact])
+    (:primary-key :rubber-coord-isco-8141/entityId)
+    (:required [:rubber-coord-isco-8141/entityId :rubber-coord-isco-8141/machineLabel :rubber-coord-isco-8141/machineType :rubber-coord-isco-8141/operatingHours :rubber-coord-isco-8141/maintenanceDue :rubber-coord-isco-8141/isOperational])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical rubber products machine on the plant floor that can be scheduled, monitored, and coordinated by the scheduling robot."))
+
+  (relation :rubber-coord-isco-8141/crewAssignedToScheduleSlot
+    (:from :rubber-coord-isco-8141/RubberCrewRecord)
+    (:to :rubber-coord-isco-8141/PlantScheduleSlot)
+    (:foreign-key :rubber-coord-isco-8141/entityId))
+
+  (relation :rubber-coord-isco-8141/scheduleSlotRequiresLogisticsTask
+    (:from :rubber-coord-isco-8141/PlantScheduleSlot)
+    (:to :rubber-coord-isco-8141/LogisticsCoordinationTask)
+    (:foreign-key :rubber-coord-isco-8141/entityId))
+
+  (relation :rubber-coord-isco-8141/governorDecisionGovernsScheduleSlot
+    (:from :rubber-coord-isco-8141/GovernorDecisionRecord)
+    (:to :rubber-coord-isco-8141/PlantScheduleSlot)
+    (:foreign-key :rubber-coord-isco-8141/entityId))
+
+  (relation :rubber-coord-isco-8141/auditEntryRecordsGovernorDecision
+    (:from :rubber-coord-isco-8141/AuditLedgerEntry)
+    (:to :rubber-coord-isco-8141/GovernorDecisionRecord)
+    (:foreign-key :rubber-coord-isco-8141/entityId))
+
+  (relation :rubber-coord-isco-8141/machineHostsScheduleSlot
+    (:from :rubber-coord-isco-8141/RubberProductsMachine)
+    (:to :rubber-coord-isco-8141/PlantScheduleSlot)
+    (:foreign-key :rubber-coord-isco-8141/entityId))
+
+  (action :rubber-coord-isco-8141/assign-crew-to-schedule-slot
+    (:target :rubber-coord-isco-8141/RubberCrewRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a rubber products machine operator crew to a plant schedule slot, triggering governor review before commit."))
+
+  (action :rubber-coord-isco-8141/escalate-logistics-task-for-approval
+    (:target :rubber-coord-isco-8141/LogisticsCoordinationTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a logistics coordination task for human-in-the-loop approval when the governor determines escalation is required."))
+
+  (action :rubber-coord-isco-8141/record-governor-decision
+    (:target :rubber-coord-isco-8141/GovernorDecisionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable governor decision record for a scheduling or coordination action."))
+
+  (action :rubber-coord-isco-8141/append-audit-ledger-entry
+    (:target :rubber-coord-isco-8141/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Writes a new append-only audit entry capturing a state transition in the rubbercoord actor pipeline."))
+
+  (action :rubber-coord-isco-8141/schedule-machine-maintenance
+    (:target :rubber-coord-isco-8141/RubberProductsMachine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets or updates the next maintenance timestamp for a rubber products machine and flags it for crew assignment."))
+
+)
