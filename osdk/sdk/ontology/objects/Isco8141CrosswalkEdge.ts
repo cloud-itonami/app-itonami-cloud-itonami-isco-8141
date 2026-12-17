@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlantScheduleSlot } from './PlantScheduleSlot.js';
+import type { Isco8141ConceptNode } from './Isco8141ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RubberProductsMachine {
+export namespace Isco8141CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'machineLabel'
-    | 'machineType'
-    | 'maintenanceDue'
-    | 'operatingHours'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedSlots: PlantScheduleSlot.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8141ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace RubberProductsMachine {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace RubberProductsMachine {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly machineLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly machineType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceDue'
+     *   display name: 'TargetConceptCode'
      */
-    readonly maintenanceDue: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingHours'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly operatingHours: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RubberProductsMachine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RubberProductsMachine, RubberProductsMachine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8141CrosswalkEdge, Isco8141CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RubberProductsMachine.Props = keyof RubberProductsMachine.Props,
-  > = $Osdk.Instance<RubberProductsMachine, OPTIONS, K>;
+    K extends keyof Isco8141CrosswalkEdge.Props = keyof Isco8141CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8141CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RubberProductsMachine.Props = keyof RubberProductsMachine.Props,
+    K extends keyof Isco8141CrosswalkEdge.Props = keyof Isco8141CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RubberProductsMachine extends $ObjectTypeDefinition {
+export interface Isco8141CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RubberProductsMachine';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8141CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RubberProductsMachine.ObjectSet;
-    props: RubberProductsMachine.Props;
-    linksType: RubberProductsMachine.Links;
-    strictProps: RubberProductsMachine.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RubberProductsMachine';
-    description: 'A physical rubber products machine on the plant floor that can be scheduled, monitored, and coordinated by the scheduling robot.';
-    displayName: 'Rubber Products Machine';
+    objectSet: Isco8141CrosswalkEdge.ObjectSet;
+    props: Isco8141CrosswalkEdge.Props;
+    linksType: Isco8141CrosswalkEdge.Links;
+    strictProps: Isco8141CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8141CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8141 concepts to external registries.';
+    displayName: 'ISCO-8141 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface RubberProductsMachine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedSlots: $ObjectMetadata.Link<PlantScheduleSlot, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8141ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface RubberProductsMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface RubberProductsMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      machineLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineType'
+       *   display name: 'RepositoryAnchorId'
        */
-      machineType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceDue'
+       *   display name: 'TargetConceptCode'
        */
-      maintenanceDue: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingHours'
+       *   display name: 'TargetSchemeCode'
        */
-      operatingHours: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface RubberProductsMachine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RubberProductsMachine';
+    rid: 'ri.Isco8141CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RubberProductsMachine = {
+export const Isco8141CrosswalkEdge = {
   type: 'object',
-  apiName: 'RubberProductsMachine',
+  apiName: 'Isco8141CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RubberProductsMachine',
+    rid: 'ri.Isco8141CrosswalkEdge',
   },
-} satisfies RubberProductsMachine & { internalDoNotUseMetadata: { rid: string } } as RubberProductsMachine;
+} satisfies Isco8141CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8141CrosswalkEdge;
